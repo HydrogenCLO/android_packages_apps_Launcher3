@@ -131,7 +131,7 @@
     <!-- Overrideable in overlay that provides the Overview Actions. -->
     <dimen name="overview_actions_top_margin">24dp</dimen>
     <dimen name="overview_actions_height">48dp</dimen>
-    <dimen name="overview_actions_button_spacing">14dp</dimen>
+    <dimen name="overview_actions_button_spacing">18dp</dimen>
     <dimen name="overview_actions_button_radius">28dp</dimen>
     <dimen name="overview_actions_button_vertical_padding">10dp</dimen>
     <dimen name="overview_actions_button_horizontal_padding">16dp</dimen>
@@ -175,8 +175,8 @@
 
     <dimen name="quick_switch_scaling_scroll_threshold">100dp</dimen>
 
-    <dimen name="recents_empty_message_text_size">14sp</dimen>
-    <dimen name="recents_empty_message_text_padding">32dp</dimen>
+    <dimen name="recents_empty_message_text_size">16sp</dimen>
+    <dimen name="recents_empty_message_text_padding">16dp</dimen>
     <dimen name="recents_empty_message_drawable_padding">16dp</dimen>
     <dimen name="recents_empty_message_icon_size">60dp</dimen>
     <dimen name="recents_empty_message_background_size">190dp</dimen>
