@@ -39,6 +39,7 @@ import com.android.launcher3.graphics.ThemeManager;
 import com.android.launcher3.graphics.theme.ThemePreference;
 import com.android.launcher3.homescreenfiles.HomeScreenFilesProvider;
 import com.android.launcher3.icons.IconChangeTracker;
+import com.android.launcher3.icons.IconPackManager;
 import com.android.launcher3.icons.LauncherIcons.IconPool;
 import com.android.launcher3.logging.DumpManager;
 import com.android.launcher3.logging.StatsLogManager;
@@ -112,6 +113,7 @@ public interface LauncherBaseAppComponent {
     MSDLPlayerWrapper getMSDLPlayerWrapper();
     WindowManagerProxy getWmProxy();
     LauncherPrefs getLauncherPrefs();
+    IconPackManager getIconPackManager();
     ThemeManager getThemeManager();
     UserCache getUserCache();
     DisplayController getDisplayController();

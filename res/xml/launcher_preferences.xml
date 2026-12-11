@@ -169,5 +169,12 @@
             launcher:units="%"
             android:defaultValue="100" />
 
+        <ListPreference
+            android:key="pref_icon_pack"
+            android:title="@string/icon_pack_title"
+            android:summary="@string/icon_pack_summary"
+            android:defaultValue=""
+            android:persistent="true" />
+
     </androidx.preference.PreferenceCategory>
 </androidx.preference.PreferenceScreen>

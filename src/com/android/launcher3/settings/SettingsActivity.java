@@ -47,6 +47,7 @@ import androidx.core.view.WindowCompat;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
+import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceFragmentCompat.OnPreferenceStartFragmentCallback;
@@ -66,11 +67,14 @@ import com.android.launcher3.R;
 import com.android.launcher3.Utilities;
 import com.android.launcher3.display.DisplayController;
 import com.android.launcher3.display.LauncherDisplayInfo;
+import com.android.launcher3.icons.IconPackManager;
 import com.android.launcher3.util.SafeCloseable;
 import com.android.launcher3.util.SettingsCache;
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity;
 import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 import com.android.settingslib.widget.SettingsThemeHelper;
+
+import java.util.List;
 
 /**
  * Settings activity for Launcher.
@@ -85,6 +89,8 @@ public class SettingsActivity extends CollapsingToolbarBaseActivity
     public static final String FIXED_LANDSCAPE_MODE = "pref_fixed_landscape_mode";
 
     private static final String NOTIFICATION_DOTS_PREFERENCE_KEY = "pref_icon_badging";
+
+    private static final String ICON_PACK_PREFERENCE_KEY = "pref_icon_pack";
 
     private static final String SHOW_HOTSEAT_QSB_KEY = "pref_show_hotseat_qsb";
 
@@ -261,6 +267,8 @@ public class SettingsActivity extends CollapsingToolbarBaseActivity
                 }
             }
 
+            initIconPackPreference();
+
             // If the target preference is not in the current preference screen, find the parent
             // preference screen that contains the target preference and set it as the preference
             // screen.
@@ -280,6 +288,27 @@ public class SettingsActivity extends CollapsingToolbarBaseActivity
             if (getActivity() != null && !TextUtils.isEmpty(getPreferenceScreen().getTitle())) {
                 getActivity().setTitle(getPreferenceScreen().getTitle());
             }
+        }
+
+        private void initIconPackPreference() {
+            ListPreference iconPackPref = findPreference(ICON_PACK_PREFERENCE_KEY);
+            if (iconPackPref == null || getContext() == null) return;
+            IconPackManager manager = IconPackManager.INSTANCE.get(getContext());
+            List<IconPackManager.IconPackInfo> packs = manager.getAvailablePacks();
+            CharSequence[] entries = new CharSequence[packs.size() + 1];
+            CharSequence[] entryValues = new CharSequence[packs.size() + 1];
+            entries[0] = getString(R.string.icon_pack_none);
+            entryValues[0] = "";
+            for (int i = 0; i < packs.size(); i++) {
+                entries[i + 1] = packs.get(i).getLabel();
+                entryValues[i + 1] = packs.get(i).getPackageName();
+            }
+            iconPackPref.setEntries(entries);
+            iconPackPref.setEntryValues(entryValues);
+            iconPackPref.setOnPreferenceChangeListener((pref, newValue) -> {
+                manager.setSelectedPack((String) newValue);
+                return true;
+            });
         }
 
         private boolean isKeyInPreferenceGroup(String targetKey, PreferenceGroup parent) {

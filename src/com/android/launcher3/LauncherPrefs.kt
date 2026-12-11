@@ -356,6 +356,8 @@ constructor(@ApplicationContext private val encryptedContext: Context) {
         val ALL_APPS_TIP_SHOWN_TIMESTAMPS =
             backedUpItem("launcher.all_apps_tip_shown_timestamps", "")
 
+        @JvmField val ICON_PACK = backedUpItem("pref_icon_pack", "")
+
         @JvmField val ALL_APPS_OPEN_UP_COUNT = backedUpItem("launcher.all_apps_open_up_count", 0)
 
         @JvmField val INITIAL_TIMESTAMP = backedUpItem("launcher.initial_timestamp", 0L)

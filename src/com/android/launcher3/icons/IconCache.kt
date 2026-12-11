@@ -92,6 +92,7 @@ constructor(
     iconProvider: LauncherIconProvider,
     private val installSessionHelper: InstallSessionHelper,
     private val iconPool: IconPool,
+    private val iconPackManager: IconPackManager,
     private val instantAppResolver: InstantAppResolver,
     lifecycle: DaggerSingletonTracker,
 ) :
@@ -591,16 +592,26 @@ constructor(
         }
 
         // apply package override
-        if (!Flags.enableSupportForArchiving() || !info.isArchived) return
+        if (Flags.enableSupportForArchiving() && info.isArchived) {
+            val targetPackage = info.targetPackage
+            if (targetPackage != null) {
+                val packageEntry = getInMemoryPackageEntryLocked(targetPackage, info.user)
+                if (packageEntry != null && !packageEntry.bitmap.isLowRes) {
+                    info.appTitle = Utilities.trim(info.title)
+                    info.title = Utilities.trim(packageEntry.title)
+                    info.contentDescription = packageEntry.contentDescription
+                    info.bitmap = packageEntry.bitmap
+                }
+            }
+        }
+        applyIconPack(entry, info)
+    }
 
-        val targetPackage = info.targetPackage ?: return
-        val packageEntry = getInMemoryPackageEntryLocked(targetPackage, info.user)
-        if (packageEntry == null || packageEntry.bitmap.isLowRes) return
-
-        info.appTitle = Utilities.trim(info.title)
-        info.title = Utilities.trim(packageEntry.title)
-        info.contentDescription = packageEntry.contentDescription
-        info.bitmap = packageEntry.bitmap
+    private fun applyIconPack(entry: CacheEntry, info: ItemInfoWithIcon) {
+        val component = info.targetComponent ?: return
+        val packBitmap = iconPackManager.getPackBitmap(component, info.user, iconPool) ?: return
+        entry.bitmap = packBitmap
+        info.bitmap = packBitmap
     }
 
     fun updateSessionCache(key: PackageUserKey, info: SessionInfo) =
