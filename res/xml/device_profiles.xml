@@ -91,6 +91,44 @@
     </grid-option>
 
     <grid-option
+        launcher:name="4_by_6"
+        launcher:numRows="6"
+        launcher:numColumns="4"
+        launcher:numFolderRows="4"
+        launcher:numFolderColumns="3"
+        launcher:numHotseatIcons="4"
+        launcher:numAllAppsColumns="4"
+        launcher:dbFile="launcher_4_by_6.db"
+        launcher:defaultLayoutId="@xml/default_workspace_4x6"
+        launcher:deviceCategory="phone|multi_display" >
+
+        <display-option
+            launcher:name="ColorOS General"
+            launcher:minWidthDps="360"
+            launcher:minHeightDps="640"
+            launcher:iconImageSize="56"
+            launcher:iconSizeLandscape="38"
+            launcher:iconTextSize="12"
+            launcher:iconTextSizeLandscape="12"
+            launcher:allAppsBorderSpace="16"
+            launcher:allAppsCellHeight="100"
+            launcher:canBeDefault="true" />
+
+        <display-option
+            launcher:name="HydrogenCLO"
+            launcher:minWidthDps="411"
+            launcher:minHeightDps="914"
+            launcher:iconImageSize="56"
+            launcher:iconSizeLandscape="38"
+            launcher:iconTextSize="12"
+            launcher:iconTextSizeLandscape="12"
+            launcher:allAppsBorderSpace="16"
+            launcher:allAppsCellHeight="100"
+            launcher:canBeDefault="true" />
+
+    </grid-option>
+
+    <grid-option
         launcher:name="5_by_5"
         launcher:numRows="5"
         launcher:numColumns="5"

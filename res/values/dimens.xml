@@ -305,6 +305,7 @@
 
     <dimen name="folder_content_padding_left_right">8dp</dimen>
     <dimen name="folder_content_padding_top">16dp</dimen>
+    <dimen name="folder_content_background_radius">30dp</dimen>
 
     <dimen name="folder_blur_radius">20dp</dimen>
 
