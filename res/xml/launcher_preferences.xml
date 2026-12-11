@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2015 Google Inc.
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<androidx.preference.PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:launcher="http://schemas.android.com/apk/res-auto">
+
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:key="pref_sleep_gesture"
+        android:persistent="true"
+        android:title="@string/pref_sleep_gesture_title"
+        android:summary="@string/pref_sleep_gesture_summary" />
+
+    <SwitchPreferenceCompat
+        android:key="pref_hide_top_shadow"
+        android:title="@string/hide_top_shadow_title"
+        android:summary="@string/hide_top_shadow_summary"
+        android:defaultValue="false"
+        android:persistent="true" />
+
+    <SwitchPreferenceCompat
+        android:key="pref_desktop_show_labels"
+        android:title="@string/desktop_show_labels"
+        android:defaultValue="true"
+        android:persistent="true" />
+
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:key="pref_workspace_lock"
+        android:persistent="true"
+        android:title="@string/settings_lock_layout_title"
+        android:summaryOn="@string/settings_lock_layout_summary_on"
+        android:summaryOff="@string/settings_lock_layout_summary_off" />
+
+    <androidx.preference.PreferenceCategory
+        android:key="google_category"
+        android:title="@string/category_google">
+
+        <SwitchPreferenceCompat
+            android:key="pref_show_hotseat_qsb"
+            android:title="@string/pref_show_hotseat_qsb_title"
+            android:summary="@string/pref_show_hotseat_qsb_summary"
+            android:defaultValue="false"
+            android:persistent="true" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="pref_enable_minus_one"
+            android:summary="@string/pref_show_google_now_summary"
+            android:title="@string/title_show_google_app" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_hotseat_suggestions"
+            android:title="@string/pref_suggestions_title"
+            android:summary="@string/pref_hotseat_suggestions_summary"
+            android:defaultValue="true"
+            android:persistent="true"/>
+
+        <SwitchPreferenceCompat
+            android:key="pref_allapps_suggestions"
+            android:title="@string/pref_suggestions_title"
+            android:summary="@string/pref_allapps_suggestions_summary"
+            android:defaultValue="true"
+            android:persistent="true"/>
+    </androidx.preference.PreferenceCategory>
+
+    <androidx.preference.PreferenceCategory
+        android:key="allapps_category"
+        android:title="@string/category_allapps">
+
+        <SwitchPreferenceCompat
+            android:key="pref_allapps_themed_icons"
+            android:title="@string/pref_themed_icons_title"
+            android:summary="@string/pref_themed_icons_summary"
+            android:defaultValue="false"
+            android:persistent="true" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_drawer_show_labels"
+            android:title="@string/drawer_show_labels"
+            android:defaultValue="true"
+            android:persistent="true" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_drawer_open_keyboard"
+            android:title="@string/drawer_open_keyboard_title"
+            android:summary="@string/drawer_open_keyboard_summary"
+            android:defaultValue="false"
+            android:persistent="true" />
+    </androidx.preference.PreferenceCategory>
+
+    <androidx.preference.PreferenceCategory
+        android:key="recents_category"
+        android:title="@string/category_recents">
+
+        <SwitchPreferenceCompat
+            android:key="pref_recents_screenshot"
+            android:title="@string/recents_screenshot_title"
+            android:defaultValue="true"
+            android:persistent="true" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_recents_lens"
+            android:title="@string/recents_lens_title"
+            android:defaultValue="false"
+            android:persistent="true" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_recents_clear_all"
+            android:title="@string/recents_clear_all_title"
+            android:defaultValue="true"
+            android:persistent="true" />
+    </androidx.preference.PreferenceCategory>
+
+    <androidx.preference.PreferenceCategory
+        android:key="icon_category"
+        android:title="@string/category_icon">
+
+        <!--
+        LAUNCHER_ADD_NEW_APPS_TO_HOME_SCREEN_ENABLED(613)
+        LAUNCHER_ADD_NEW_APPS_TO_HOME_SCREEN_DISABLED(614)
+        -->
+        <SwitchPreferenceCompat
+            android:key="pref_add_icon_to_home"
+            android:title="@string/auto_add_shortcuts_label"
+            android:summary="@string/auto_add_shortcuts_description"
+            android:defaultValue="true"
+            android:persistent="true"
+            launcher:logIdOn="613"
+            launcher:logIdOff="614" />
+
+        <com.android.launcher3.settings.NotificationDotsPreference
+            android:key="pref_icon_badging"
+            android:title="@string/notification_dots_title"
+            android:persistent="false"
+            android:widgetLayout="@layout/notification_pref_warning" />
+
+        <co.aospa.framework.preference.CustomSeekBarPreference
+            android:key="pref_icon_size"
+            android:title="@string/icon_size_title"
+            android:persistent="true"
+            android:max="150"
+            launcher:min="50"
+            launcher:interval="5"
+            launcher:units="%"
+            android:defaultValue="100" />
+
+        <co.aospa.framework.preference.CustomSeekBarPreference
+            android:key="pref_font_size"
+            android:title="@string/font_size_title"
+            android:persistent="true"
+            android:max="150"
+            launcher:min="50"
+            launcher:interval="5"
+            launcher:units="%"
+            android:defaultValue="100" />
+
+    </androidx.preference.PreferenceCategory>
+</androidx.preference.PreferenceScreen>
