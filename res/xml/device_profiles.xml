@@ -115,7 +115,7 @@
             launcher:canBeDefault="true" />
 
         <display-option
-            launcher:name="HydrogenCLO"
+            launcher:name="OpenCOS"
             launcher:minWidthDps="411"
             launcher:minHeightDps="914"
             launcher:iconImageSize="56"
