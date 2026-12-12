@@ -29,7 +29,7 @@ class IconPackManager @Inject constructor(
 
     data class IconPackInfo(val packageName: String, val label: CharSequence)
 
-    private class IconPack(
+    class IconPack(
         val packageName: String,
         val label: CharSequence,
         val drawables: Map<ComponentName, String>,
