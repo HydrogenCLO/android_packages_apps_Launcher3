@@ -48,6 +48,10 @@ object IRemoteTransitionEx {
             delegate.get()?.onTransitionConsumed(token, aborted)
         }
 
+        override fun onTransitionAbort() {
+            delegate.get()?.onTransitionAbort()
+        }
+
         override fun startAnimation(
             token: IBinder?,
             info: TransitionInfo?,
