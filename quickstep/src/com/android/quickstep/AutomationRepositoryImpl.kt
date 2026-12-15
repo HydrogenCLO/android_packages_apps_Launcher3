@@ -57,17 +57,25 @@ constructor(
     private val automationCache: MutableMap<AutomationKey, Set<String>> = mutableMapOf()
 
     init {
-        computerControlExtensions?.registerAutomatedPackageListener(
-            context,
-            packageListenerExecutor,
-            automatedPackageListener,
-        )
-
-        lifecycle.addCloseable {
-            computerControlExtensions?.unregisterAutomatedPackageListener(
+        try {
+            computerControlExtensions?.registerAutomatedPackageListener(
                 context,
+                packageListenerExecutor,
                 automatedPackageListener,
             )
+        } catch (e: SecurityException) {
+            Log.w(TAG, "Automated package listener registration denied", e)
+        }
+
+        lifecycle.addCloseable {
+            try {
+                computerControlExtensions?.unregisterAutomatedPackageListener(
+                    context,
+                    automatedPackageListener,
+                )
+            } catch (e: SecurityException) {
+                Log.w(TAG, "Automated package listener unregistration denied", e)
+            }
         }
     }
 
